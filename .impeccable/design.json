@@ -1,0 +1,198 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-27T08:31:18.287Z",
+  "title": "Design System: 心花日记 4.0",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "手账纸",
+        "tonalRamp": [
+          "oklch(15% 0.0040 95.2)",
+          "oklch(26% 0.0076 95.2)",
+          "oklch(38% 0.0095 95.2)",
+          "oklch(49% 0.0108 95.2)",
+          "oklch(61% 0.0108 95.2)",
+          "oklch(72% 0.0101 95.2)",
+          "oklch(84% 0.0079 95.2)",
+          "oklch(95% 0.0041 95.2)"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "墨绿字",
+        "tonalRamp": [
+          "oklch(15% 0.0150 170.3)",
+          "oklch(26% 0.0284 170.3)",
+          "oklch(38% 0.0356 170.3)",
+          "oklch(49% 0.0405 170.3)",
+          "oklch(61% 0.0405 170.3)",
+          "oklch(72% 0.0381 170.3)",
+          "oklch(84% 0.0296 170.3)",
+          "oklch(95% 0.0154 170.3)"
+        ]
+      },
+      "action": {
+        "role": "primary",
+        "displayName": "下载绿",
+        "tonalRamp": [
+          "oklch(15% 0.0237 165.6)",
+          "oklch(26% 0.0448 165.6)",
+          "oklch(38% 0.0563 165.6)",
+          "oklch(49% 0.0640 165.6)",
+          "oklch(61% 0.0640 165.6)",
+          "oklch(72% 0.0602 165.6)",
+          "oklch(84% 0.0467 165.6)",
+          "oklch(95% 0.0243 165.6)"
+        ]
+      },
+      "action-ink": {
+        "role": "neutral",
+        "displayName": "按钮文字",
+        "tonalRamp": [
+          "oklch(15% 0.0029 98.9)",
+          "oklch(26% 0.0056 98.9)",
+          "oklch(38% 0.0070 98.9)",
+          "oklch(49% 0.0080 98.9)",
+          "oklch(61% 0.0080 98.9)",
+          "oklch(72% 0.0075 98.9)",
+          "oklch(84% 0.0058 98.9)",
+          "oklch(95% 0.0030 98.9)"
+        ]
+      },
+      "card": {
+        "role": "neutral",
+        "displayName": "信纸",
+        "tonalRamp": [
+          "oklch(15% 0.0025 97.3)",
+          "oklch(26% 0.0047 97.3)",
+          "oklch(38% 0.0059 97.3)",
+          "oklch(49% 0.0067 97.3)",
+          "oklch(61% 0.0067 97.3)",
+          "oklch(72% 0.0063 97.3)",
+          "oklch(84% 0.0049 97.3)",
+          "oklch(95% 0.0025 97.3)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "辅助文字",
+        "tonalRamp": [
+          "oklch(15% 0.0114 165.7)",
+          "oklch(26% 0.0216 165.7)",
+          "oklch(38% 0.0272 165.7)",
+          "oklch(49% 0.0309 165.7)",
+          "oklch(61% 0.0309 165.7)",
+          "oklch(72% 0.0290 165.7)",
+          "oklch(84% 0.0225 165.7)",
+          "oklch(95% 0.0117 165.7)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "纸页边线",
+        "tonalRamp": [
+          "oklch(15% 0.0075 128.7)",
+          "oklch(26% 0.0143 128.7)",
+          "oklch(38% 0.0179 128.7)",
+          "oklch(49% 0.0204 128.7)",
+          "oklch(61% 0.0204 128.7)",
+          "oklch(72% 0.0192 128.7)",
+          "oklch(84% 0.0149 128.7)",
+          "oklch(95% 0.0077 128.7)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "手账标题",
+        "purpose": "品牌名与标题"
+      },
+      "body": {
+        "displayName": "正文",
+        "purpose": "说明和按钮"
+      }
+    },
+    "shadows": [
+      {
+        "name": "信封",
+        "value": "0 10px 32px #44342025, 0 2px 5px #4434200d",
+        "purpose": "让信封贴在手机前方"
+      }
+    ],
+    "motion": [
+      {
+        "name": "切换截图",
+        "value": "240ms cubic-bezier(.22,.72,.18,1)",
+        "purpose": "只移动图片，不移动机身"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "单列上限",
+        "value": "900px"
+      },
+      {
+        "name": "手机上限",
+        "value": "639px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "打开网页版",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "当前设备的首选操作。",
+      "html": "<button class=\"ds-primary\">打开网页版</button>",
+      "css": ".ds-primary{background:var(--action,#31634f);color:var(--action-ink,#fffef8);font:550 17px sans-serif;padding:0 22px;height:54px;border:1px solid transparent;border-radius:14px;cursor:pointer}.ds-primary:hover{background:#244e3d}.ds-primary:focus-visible{outline:3px solid var(--action,#31634f);outline-offset:3px}"
+    },
+    {
+      "name": "App Store",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "可供切换的其他入口。",
+      "html": "<button class=\"ds-secondary\">App Store</button>",
+      "css": ".ds-secondary{background:var(--card,#fffef9);color:var(--ink,#203e34);font:550 17px sans-serif;padding:0 22px;height:54px;border:1px solid var(--line,#d1d8ca);border-radius:14px;cursor:pointer}.ds-secondary:hover{background:#f0f3e9}.ds-secondary:focus-visible{outline:3px solid var(--action,#31634f);outline-offset:3px}"
+    },
+    {
+      "name": "手动复制",
+      "kind": "input",
+      "description": "剪贴板不可用时展示正式地址。",
+      "html": "<input class=\"ds-address\" readonly aria-label=\"下载地址\" value=\"https://flowerdiary.top/\">",
+      "css": ".ds-address{border:1px solid var(--line,#d1d8ca);border-radius:12px;padding:12px;background:var(--bg,#f8f6ee);color:var(--ink,#203e34);font-size:16px}.ds-address:focus-visible{outline:3px solid var(--action,#31634f);outline-offset:3px}"
+    },
+    {
+      "name": "预览导航",
+      "kind": "nav",
+      "description": "宽屏导航入口。",
+      "html": "<nav class=\"ds-nav\"><button>应用预览</button><button>微信小程序</button></nav>",
+      "css": ".ds-nav{display:flex;gap:24px}.ds-nav button{border:0;background:none;min-height:44px;font:500 15px sans-serif;color:var(--ink,#203e34);cursor:pointer}.ds-nav button:hover{text-decoration:underline;text-underline-offset:5px}.ds-nav button:focus-visible{outline:3px solid var(--action,#31634f);outline-offset:3px}"
+    },
+    {
+      "name": "来信",
+      "kind": "custom",
+      "description": "打开一篇来自远方的示例日记。",
+      "html": "<button class=\"ds-letter\"><strong>来自远方的信</strong><span>点击拆信</span></button>",
+      "css": ".ds-letter{position:relative;text-align:left;color:var(--ink,#203e34);background:var(--card,#fffef9);padding:20px;border:0;border-radius:12px;box-shadow:0 10px 32px #44342025;cursor:pointer}.ds-letter:before{content:\"\";position:absolute;inset:6px;padding:3px;border-radius:8px;background:repeating-linear-gradient(-48deg,#fffef9 0 12px,#557966 12px 21px,#fffef9 21px 33px,#c67e5f 33px 42px);mask:linear-gradient(black 0 0) content-box,linear-gradient(black 0 0);mask-composite:exclude}.ds-letter strong{font:600 18px/1.5 serif}.ds-letter span{display:block;color:var(--muted,#50665c);margin-top:4px;font-size:14px}.ds-letter:hover{text-decoration:underline}.ds-letter:focus-visible{outline:3px solid var(--action,#31634f);outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "世界太吵，听听自己",
+    "overview": "让读者先读到一句话，再看到一页真实的日记。手机旁的信封可以拆开，里面是一篇示例日记。想直接使用的人不用先看完演示。",
+    "keyCharacteristics": [
+      "米白纸面和墨绿标题",
+      "水彩花枝和航空信封",
+      "单部手机、六张截图"
+    ],
+    "rules": [],
+    "dos": [
+      "Do 让下载链接在脚本执行前就可用。",
+      "Do 使用离线演示截图，保留原有花标和纸页颜色。"
+    ],
+    "donts": [
+      "Don't 自动轮播或同时展示两部手机。",
+      "Don't 用真实用户日记作演示。"
+    ]
+  }
+}

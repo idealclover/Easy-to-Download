@@ -22,3 +22,9 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Local layout tests and browser profiles
+.taste-skill/
+.impeccable/review/
+.impeccable/mocks/
+.impeccable/config.local.json
