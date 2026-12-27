@@ -55,4 +55,4 @@ VITE_GCODE="G-RP7NWBCL10"
 
 ## License
 
-[MIT](./LICENSE)
+idealclover 的原创部分采用 [MITNC-1.0](./LICENSE)。上游代码和第三方素材保留各自的授权条款，详见[第三方声明](./THIRD-PARTY-NOTICES.md)。
