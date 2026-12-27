@@ -1,81 +1,132 @@
-import "./style.css";
+import { initPreview } from "./preview.js";
+import { getPlatform, getEmbeddedBrowser } from "./platform.js";
 
-import Qrcode from "qrcode";
-import Clipboard from "clipboard";
-import Swiper from "swiper/bundle";
-import "swiper/css/bundle";
+const siteURL = import.meta.env.VITE_URL;
+const platform = getPlatform(navigator);
+const browser = getEmbeddedBrowser(navigator.userAgent);
+const downloads = document.querySelector(".downloads");
+const otherPlatforms = document.querySelector("#other-platforms");
+const links = document.querySelectorAll("[data-platform]");
 
-var os = {};
-const ua = navigator.userAgent;
-os.isAndroid = /android/i.test(ua);
-os.isiOS = /iPad|iPhone|iPod/.test(ua) && !window.MSStream;
-os.isHarmony = /HarmonyOS|OpenHarmony/i.test(ua);
-os.isWechat = /micromessenger/i.test(ua);
-os.isDingTalk = /DingTalk/i.test(ua);
-// console.log(os.isAndroid);
-// console.log(os.isiOS);
-// console.log(os.isHarmony);
-// console.log(os.isWechat);
-// console.log(os.isDingTalk);
-
-const swiper = new Swiper(".swiper-container", {
-  observer: true,
-  observeParents: true,
-  direction: "horizontal", // 垂直切换选项
-  loop: true, // 循环模式选项
-  autoplay: {
-    delay: 4000, //1秒切换一次
-  },
-  // 如果需要分页器
-  pagination: {
-    el: ".swiper-pagination",
-  },
-});
-
-// 手机下载链接获取
-function getNowLink() {
-  if (os.isiOS) return import.meta.env.VITE_IOS;
-  if (os.isHarmony) return import.meta.env.VITE_HARMONY;
-  return import.meta.env.VITE_ANDROID;
+// The HTML already has working links to all platforms. Only narrow the list
+// when we can positively identify a device, regardless of viewport width.
+if (platform) {
+  const current = downloads.querySelector(`[data-platform="${platform}"]`);
+  current.classList.replace("btn--secondary", "btn--primary");
+  current.closest(".platform-list").prepend(current);
+  current.after(otherPlatforms);
+  downloads.classList.add("known");
+  otherPlatforms.addEventListener("click", () => {
+    const expanded = downloads.classList.toggle("expanded");
+    otherPlatforms.setAttribute("aria-expanded", String(expanded));
+  });
 }
 
-const link = document.getElementById("download-link");
-link.setAttribute("href", getNowLink());
+function openDialog(dialog) {
+  if (dialog.showModal) dialog.showModal();
+  else dialog.open = true;
+}
 
-// 剪贴板实现
-const clipboard = new Clipboard(".share", {
-  text: function () {
-    return import.meta.env.VITE_SHARE;
-  },
+document.querySelectorAll("dialog").forEach((dialog) => {
+  dialog.addEventListener("click", (event) => {
+    if (event.target !== dialog && !event.target.closest("[data-close]")) return;
+    event.preventDefault();
+    if (event.target === dialog) {
+      const rect = dialog.getBoundingClientRect();
+      const { clientX: x, clientY: y } = event;
+      if (x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom) return;
+    }
+    if (dialog.close) dialog.close();
+    else dialog.open = false;
+  });
 });
-clipboard.on("success", function (e) {
-  document.getElementsByClassName("shareText")[0].innerText = "✅ 已复制到剪贴板";
-  document.getElementsByClassName("shareText")[1].innerText = "✅ 已复制到剪贴板";
-  setTimeout(() => {
-    document.getElementsByClassName("shareText")[0].innerText = "分享此应用";
-    document.getElementsByClassName("shareText")[1].innerText = "分享此应用";
-  }, 3000);
+
+const schoolCount = document.querySelectorAll("#schools dt").length;
+document.querySelector("#school-count").textContent = ` ${schoolCount} `;
+
+const showPreview = initPreview(document.querySelector(".hero__media"), document.querySelector("#gallery"));
+
+document.querySelectorAll("[data-open]").forEach((button) => {
+  button.disabled = false;
+  const dialog = document.getElementById(button.dataset.open);
+  button.addEventListener("click", (event) => {
+    event.preventDefault();
+    if (dialog.id === "gallery") showPreview();
+    if (dialog.id === "qr-view") {
+      dialog.querySelector(".qr-art").replaceChildren(document.querySelector(".qr-art svg").cloneNode(true));
+      track("qr_open");
+    }
+    openDialog(dialog);
+  });
 });
 
-window.onload = function () {
-  // 生成二维码
-  if (!os.isAndroid && !os.isIOS && !os.isHarmony) {
-    const qrcode = document.getElementById("qrcode");
-    Qrcode.toDataURL(location.href, { errorCorrectionLevel: "L" })
-      .then((url) => qrcode.setAttribute("src", url))
-      .catch(console.error);
-  }
+const tip = document.querySelector("#browser-tip");
+const direct = document.querySelector("#try-download");
+links.forEach((link) => {
+  link.addEventListener("click", (event) => {
+    if (browser) {
+      event.preventDefault();
+      document.querySelector("#browser-name").textContent = browser;
+      direct.href = link.href;
+      direct.dataset.target = link.dataset.platform;
+      openDialog(tip);
+      track("browser_tip", link.dataset.platform);
+    } else {
+      track("download_click", link.dataset.platform);
+    }
+  });
+});
+direct.addEventListener("click", () => track("download_click", direct.dataset.target));
 
-  // 微信弹窗
-  if ((os.isAndroid && os.isWechat) || (os.isIOS && os.isDingTalk) || (os.isHarmony && os.isWechat)) {
-    const tip = document.getElementById("wechat-tips");
-    return tip.show();
+const toast = document.querySelector(".toast");
+let toastTimer;
+async function copyAddress(text) {
+  try {
+    await navigator.clipboard.writeText(text);
+    document.querySelector("dialog[open]")?.close?.();
+    clearTimeout(toastTimer);
+    toast.textContent = "下载地址已复制";
+    toastTimer = setTimeout(() => { toast.textContent = ""; }, 2400);
+  } catch {
+    // In-app browsers and non-HTTPS previews often disallow clipboard writes.
+    const manual = document.querySelector("#manual-copy");
+    openDialog(manual);
+    manual.querySelector("input").select();
   }
+}
 
-  // iOS直接调起商店
-  if (os.isIOS) {
-    location.assign(getNowLink());
+document.querySelectorAll(".copy-url").forEach((button) => {
+  button.addEventListener("click", () => copyAddress(siteURL));
+});
+
+document.querySelector("#share-app").addEventListener("click", async () => {
+  const text = import.meta.env.VITE_SHARE;
+  if (navigator.share && platform) {
+    try {
+      await navigator.share({ title: import.meta.env.VITE_TITLE, text, url: siteURL });
+      return;
+    } catch (error) {
+      if (error.name === "AbortError") return;
+    }
   }
+  await copyAddress(`${text} ${siteURL}`);
+});
 
-  swiper.update();
-};
+// Only send analytics on the configured production site, never in a preview.
+const id = import.meta.env.VITE_GCODE;
+if (import.meta.env.PROD && id && location.origin === new URL(siteURL).origin) {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  window.gtag("js", new Date());
+  window.gtag("config", id);
+  const script = document.createElement("script");
+  script.async = true;
+  script.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(id)}`;
+  document.head.append(script);
+}
+
+function track(name, target) {
+  window.gtag?.("event", name, { download_platform: target });
+}
+
+document.documentElement.classList.add("js");

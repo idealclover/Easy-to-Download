@@ -1,296 +1,251 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="zh-CN" data-type="software" data-radius="round" data-buttons="pill" data-motion>
   <head>
-    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
     <meta charset="UTF-8" />
-    <title>%VITE_TITLE%</title>
-    <meta
-      name="viewport"
-      content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0"
-    />
-    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>%VITE_TITLE% · 不止南哪同学的随身课表</title>
     <meta name="description" content="%VITE_DESC%" />
-    <link
-      rel="icon"
-      href="https://cdn.jsdelivr.net/gh/idealclover/Easy-to-Download@main/public/images/favicon.ico"
-      sizes="any"
-    />
-    <link
-      rel="apple-touch-icon"
-      href="https://cdn.jsdelivr.net/gh/idealclover/Easy-to-Download@main/public/images/apple-touch-icon.png"
-    />
-    <style>
-      body {
-        visibility: hidden;
-        opacity: 0;
-      }
-    </style>
+    <meta name="page-type" content="software" />
+    <meta name="site-kind" content="software" />
+    <meta name="theme-color" content="#f2faff" />
+    <meta property="og:title" content="%VITE_TITLE% · 不止南哪同学的随身课表" />
+    <meta property="og:description" content="%VITE_DESC%" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="%VITE_URL%" />
+    <meta property="og:image" content="%VITE_URL%share.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="%VITE_URL%" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preload" href="/fonts/nju.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/motion/motion.css" />
+    <link rel="stylesheet" href="/style.css" />
+    <script>
+      document.documentElement.classList.add("m-enter");
+      setTimeout(() => document.documentElement.classList.add("m-enter-done"), 700);
+    </script>
   </head>
   <body>
-    <div id="main" style="background-image: url(%VITE_BACKGROUND%)">
-      <div id="header" style="padding: 20px 0" googl="true">
-        <div class="main" style="width: 1000px">
-          <a href="/" style="text-decoration: none">
-            <span
-              id="header-logo"
-              style="display: flex; justify-content: left; align-items: center"
-            >
-              <img
-                style="height: 48px; margin-right: 10px"
-                src="%VITE_LOGO%"
-                alt=""
-              />
-              <span>%VITE_TITLE%</span>
-            </span>
-          </a>
-          <a
-            id="header-developer"
-            href="#"
-            class="share"
-            style="text-decoration: none"
-          >
-            <span class="shareText" style="font-size: 16px"> 分享此应用 </span>
-          </a>
-        </div>
+    <!-- 一屏下载页。沿用左右分栏与小蓝鲸，窄屏改为单列。 -->
+    <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="indicators" viewBox="0 0 72 14" fill="currentColor">
+        <path d="M0 9h3v4H0zm5-3h3v7H5zm5-3h3v10h-3zm5-3h3v13h-3z"/>
+        <path d="M24 4q9-8 18 0l-2 2q-7-6-14 0zm3 3q6-5 12 0l-2 2q-4-3-8 0zm3.5 3q2.5-2 5 0L33 13z"/>
+        <rect x="47" y="1" width="22" height="12" rx="3" fill="none" stroke="currentColor" opacity=".6"/>
+        <rect x="49" y="3" width="18" height="8" rx="1.5"/><path d="M71 5q2 2 0 4z"/>
+      </symbol>
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13" /></symbol>
+      <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4" /></symbol>
+      <symbol id="share" viewBox="0 0 24 24">
+        <circle cx="18" cy="5" r="3" /><circle cx="6" cy="12" r="3" /><circle cx="18" cy="19" r="3" />
+        <path d="m8.6 10.5 6.8-4m-6.8 7 6.8 4" />
+      </symbol>
+      <symbol id="scan" viewBox="0 0 24 24"><path d="M3 9V5a2 2 0 0 1 2-2h4m6 0h4a2 2 0 0 1 2 2v4m0 6v4a2 2 0 0 1-2 2h-4m-6 0H5a2 2 0 0 1-2-2v-4M3 12h18" /></symbol>
+      <symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6" /></symbol>
+      <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+      <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l3.5 2"/></symbol>
+    </svg>
+
+    <header class="nav">
+      <div class="wrap">
+        <a class="skip-link" href="#platforms">跳至下载区</a>
+        <a class="brand" href="#top">
+          <img src="%VITE_LOGO%" alt="" width="60" height="60" />%VITE_TITLE%
+        </a>
+        <nav aria-label="页面导航">
+          <button class="nav-link show-desktop" data-open="gallery" aria-haspopup="dialog">应用预览</button>
+          <button class="nav-link" data-open="help" aria-haspopup="dialog">常见问题</button>
+          <button class="share btn btn--secondary" id="share-app" aria-label="分享给同学">
+            <svg class="icon" aria-hidden="true"><use href="#share" /></svg>
+            <span>分享给同学</span>
+          </button>
+        </nav>
       </div>
-      <div id="content">
-        <div id="first_screen">
-          <div id="main-content" googl="true">
-            <div class="text-group">
-              <div class="weui-flex logo-box">
-                <div class="weui-flex__item">
-                  <img class="logo" src="%VITE_LOGO%" alt="%VITE_TITLE%" />
-                </div>
-              </div>
-              <div class="weui-flex">
-                <div class="weui-flex__item">
-                  <p class="title">%VITE_TITLE%</p>
-                  <p class="sub-title mobile-display">%VITE_DETAIL%</p>
-                  <p class="sub-title pc-display">%VITE_DETAIL%</p>
-                </div>
-              </div>
-              <div class="download-group">
-                <div>
-                  <figure class="image">
-                    <img src="" id="qrcode" alt="扫码下载APP" />
-                  </figure>
-                  <p style="font-size: 13px; align-self: center">
-                    手机扫码下载APP
-                  </p>
-                </div>
+    </header>
 
-                <!-- <div style="margin-left: 15px">
-                  <figure class="image">
-                    <img
-                      src="%VITE_MPCODE%"
-                      alt="扫码查看小程序"
-                      style="width: 132px"
-                    />
-                  </figure>
-                  <p style="font-size: 13px; align-self: center">
-                    微信小程序：心花日记
-                  </p>
-                </div> -->
-
-                <div
-                  class="web-download-box"
-                  style="
-                    background-color: transparent;
-                    justify-content: space-around;
-                    height: 154px;
-                    padding: 0;
-                    margin-left: 15px;
-                  "
-                >
-                  <a
-                    class="web-download-android"
-                    href="%VITE_ANDROID%"
-                    target="_blank"
-                    style="height: 60px"
-                  >
-                    <img
-                      class="web-download-android"
-                      src="https://cdn.jsdelivr.net/gh/idealclover/Easy-to-Download@main/public/images/android-normal.png"
-                      alt="立即下载Android"
-                      style="height: 60px"
-                    />
-                  </a>
-                  <a
-                    class="web-download-iphone"
-                    href="%VITE_IOS%"
-                    target="_blank"
-                    style="height: 60px; margin-top: 10px"
-                  >
-                    <img
-                      src="https://cdn.jsdelivr.net/gh/idealclover/Easy-to-Download@main/public/images/iphone-normal.png"
-                      alt="立即下载iOS"
-                      style="height: 60px"
-                    />
-                  </a>
-                  <!-- <a
-                    href="https://m.flowerdiary.top"
-                    target="_blank"
-                    style="color: white; text-align: center; margin-top: 10px"
-                  >
-                    进入网页版
-                  </a> -->
+    <main id="top">
+      <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+        <div class="wrap">
+          <div class="hero-text hero__grid">
+            <div class="hero__text">
+              <div class="hero-intro">
+                <div class="headline">
+                  <h1 id="hero-h" data-enter-whole data-moment="liquid-type" data-moment-opts='{"strength":0.3}'>不止南哪同学的<br /><span>随身课表</span></h1>
+                  <svg class="plane" viewBox="0 0 188 116" fill="none" aria-hidden="true">
+                    <path d="M3 100C49 116 105 84 84 62 65 43 43 91 84 88 107 86 133 59 138 45" stroke="#61b7ef" stroke-width="2.6" stroke-linecap="round" stroke-dasharray="5 8"/>
+                    <path d="m108 22 73-19-24 63-17-23-17 8 2-18z" fill="#259eff" />
+                    <path d="M125 33 181 3l-46 35-12 13z" fill="#92deff" />
+                    <path d="m135 38 46-35-41 40-17 8z" fill="#0575db"/>
+                    <path d="m108 22 73-19-56 30z" fill="#53bdff"/>
+                  </svg>
                 </div>
+                <p class="hero__lead">%VITE_DETAIL%</p>
+                <button class="school-link" data-open="schools" aria-haspopup="dialog" commandfor="schools" command="show-modal">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="m2 9 10-5 10 5-10 5zm4 2v6c3 3 9 3 12 0v-6m4-2v7" />
+                  </svg>
+                  <span>已支持<span id="school-count">多</span>所高校</span>
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
+                </button>
               </div>
-              <div id="mobile-download-box" class="weui-flex">
-                <div class="weui-flex__item">
-                  <div class="mobile-download-button-box">
-                    <a href="" id="download-link">
-                      <img
-                        src="https://cdn.jsdelivr.net/gh/idealclover/Easy-to-Download@main/public/images/download-now.png"
-                        alt="立即下载"
-                      />
-                    </a>
-                    <button
-                      style="background: transparent; border: 0; margin-top: 10px;"
-                      class="share"
-                    >
-                      <span
-                        class="shareText"
-                        style="font-size: 16px; color: #888"
-                        >分享此应用</span
-                      >
-                    </button>
-                  </div>
+
+              <div class="downloads" id="platforms">
+                <button disabled class="qr" data-open="qr-view" aria-haspopup="dialog" aria-label="放大手机扫码下载二维码">
+                  <span class="qr-art"><!-- download-qr --></span>
+                  <span class="scan-label"><svg class="icon" aria-hidden="true"><use href="#scan" /></svg>手机扫码下载</span>
+                </button>
+                <div id="platform-list" class="platform-list" aria-label="选择下载平台" role="group">
+                  <a data-platform="ios" aria-label="在 App Store 下载 iOS 版" class="btn btn--secondary" href="%VITE_IOS%">
+                    <img src="/assets/icons/apple.svg" alt="" width="20" height="24" />
+                    <span><span class="primary-only">在 </span>App Store<span class="primary-only"> 下载</span></span>
+                    <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+                  </a>
+                  <a data-platform="android" aria-label="下载 Android 版 APK" class="btn btn--secondary" href="%VITE_ANDROID%" download>
+                    <img src="/assets/icons/android.svg" alt="" width="26" height="16" />
+                    <span><span class="primary-only">下载 </span>Android<span class="primary-only"> 版</span><span class="platform-format">APK</span></span>
+                    <svg class="icon" aria-hidden="true"><use href="#download" /></svg>
+                  </a>
+                  <a data-platform="harmony" aria-label="在华为应用市场下载 HarmonyOS 版" class="btn btn--secondary" href="%VITE_HARMONY%">
+                    <img src="/assets/icons/appgallery.svg" alt="" width="22" height="22" />
+                    <span><span class="primary-only">下载 </span>HarmonyOS<span class="primary-only"> 版</span></span>
+                    <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+                  </a>
                 </div>
+                <button id="other-platforms" aria-controls="platform-list" aria-expanded="false">
+                  其他平台下载
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+                </button>
               </div>
             </div>
-            <div class="weui-flex image-group">
-              <div class="weui-flex__item large-image-box" style="margin:0 auto; max-width: 100%;">
-                <div
-                  class="swiper-container swiper-container-initialized swiper-container-horizontal"
-                >
-                  <div
-                    class="swiper-wrapper"
-                    style="
-                      transition-duration: 0ms;
-                      transform: translate3d(-2250px, 0px, 0px);
-                    "
-                    id="swiper-wrapper-28813a616f10a43ca"
-                    aria-live="off"
-                  >
-                    <!-- 截图由 jsDelivr 托管；浏览器直接加载原始 PNG。 -->
-                    <div class="swiper-slide swiper-slide-prev" role="group">
-                      <img
-                        class="large-image"
-                        src="%VITE_PIC_2%"
-                        alt="首页"
-                        width="1611"
-                        height="2475"
-                        decoding="async"
-                      />
-                    </div>
-                    <div class="swiper-slide swiper-slide-active" role="group">
-                      <img
-                        class="large-image"
-                        src="%VITE_PIC_1%"
-                        alt="导入页"
-                        width="1611"
-                        height="2475"
-                        decoding="async"
-                      />
-                    </div>
-                    <div class="swiper-slide swiper-slide-next" role="group">
-                      <img
-                        class="large-image"
-                        src="%VITE_PIC_3%"
-                        alt="设置页"
-                        width="1611"
-                        height="2475"
-                        decoding="async"
-                      />
-                    </div>
-                  </div>
-                  <!-- 如果需要分页器 -->
-                  <div class="swiper-pagination swiper-pagination-bullets">
-                    <span class="swiper-pagination-bullet"></span>
-                    <span class="swiper-pagination-bullet"></span>
-                    <span class="swiper-pagination-bullet"></span>
-                    <span class="swiper-pagination-bullet"></span>
-                    <span
-                      class="swiper-pagination-bullet swiper-pagination-bullet-active"
-                    >
+
+            <div class="hero__media" role="group" aria-label="南哪课表应用截图">
+              <div class="device-scene" id="screens">
+                <button disabled class="phone" data-open="gallery" data-shot="week" aria-label="放大查看七天课表" aria-haspopup="dialog">
+                  <span class="screen">
+                    <span class="status-bar" aria-hidden="true">
+                      9:41
+                      <svg viewBox="0 0 72 14"><use href="#indicators" /></svg>
                     </span>
-                  </div>
-                  <span
-                    class="swiper-notification"
-                    aria-live="assertive"
-                    aria-atomic="true"
-                  >
+                    <span class="timetable">
+                      <picture>
+                        <source media="(max-width: 639px)" sizes="44vw" srcset="/images/preview/compact.webp 320w, /images/preview/home.webp 588w" />
+                        <img src="/images/preview/home.webp" alt="第 8 周课表，周一至周日七列并排，周六有读书分享，周日有社团活动" width="588" height="1279" fetchpriority="high" />
+                      </picture>
+                    </span>
                   </span>
+                </button>
+                <div class="next-class" aria-hidden="true">
+                  <div class="next-heading"><span></span>下一节课</div>
+                  <strong>大学物理</strong>
+                  <div class="next-meta">
+                    <svg class="icon"><use href="#clock"/></svg><span>10:10<span class="end-time"> – 12:00</span></span>
+                    <svg class="icon"><use href="#pin"/></svg>仙林205
+                  </div>
                 </div>
+              </div>
+              <div class="preview-options" role="group" aria-label="切换应用截图" hidden>
+                <button data-step="-1" aria-label="上一张截图" aria-controls="screens">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7" /></svg>
+                </button>
+                <div class="preview-dots"></div>
+                <button data-step="1" aria-label="下一张截图" aria-controls="screens">
+                  <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5 7 7-7 7" /></svg>
+                </button>
               </div>
             </div>
           </div>
+          <footer role="contentinfo">
+            <span>© 2018–2026 <a href="https://idealclover.top" target="_blank" rel="noopener">idealclover</a></span>
+            <span>
+              <a href="%VITE_GITHUB%" target="_blank" rel="noopener" aria-label="在 GitHub 查看下载页源码">
+                <img src="/assets/icons/github.svg" width="17" height="17" alt="" /> GitHub
+                <svg class="icon" aria-hidden="true"><use href="#arrow" /></svg>
+              </a>
+            </span>
+          </footer>
         </div>
+      </section>
+    </main>
+
+    <dialog id="gallery" aria-labelledby="gallery-title">
+      <div class="dialog-head">
+        <h2 id="gallery-title">应用预览</h2>
+        <button data-close aria-label="关闭预览"><svg class="icon"><use href="#close" /></svg></button>
       </div>
-      <div id="footer" styld="z-index: 10;">
-        ©2018-2023
-        <a href="https://idealclover.top" target="_blank">idealclover</a>
+      <div class="screen-options" role="group" aria-label="选择应用截图">
+        <button data-screen="week" title="七天课表" aria-pressed="true">课表</button>
+        <button data-screen="school" title="教务导入" aria-pressed="false">导入</button>
+        <button data-screen="detail" title="课程详情" aria-pressed="false">详情</button>
+        <button data-screen="edit" title="编辑课程" aria-pressed="false">编辑</button>
+        <button data-screen="plain" title="浅色课表" aria-pressed="false">浅色</button>
+        <button data-screen="night" title="深色课表" aria-pressed="false">深色</button>
       </div>
-      <div style="display: none">
-        <img
-          src="https://cdn.jsdelivr.net/gh/idealclover/Easy-to-Download@main/public/images/android-hover.png"
-          alt="立即下载"
-        />
-        <img
-          src="https://cdn.jsdelivr.net/gh/idealclover/Easy-to-Download@main/public/images/iphone-hover.png"
-          alt="立即下载"
-        />
+      <img id="gallery-image" src="/images/preview/week.webp" loading="lazy" decoding="async" width="896" height="1948" alt="南哪课表周课表" />
+    </dialog>
+
+    <dialog id="schools" aria-labelledby="schools-title">
+      <div class="dialog-head">
+        <h2 id="schools-title">支持导入的高校</h2>
+        <button data-close aria-label="关闭院校名单" commandfor="schools" command="close"><svg class="icon"><use href="#close" /></svg></button>
       </div>
-    </div>
-    <a
-      href="%VITE_GITHUB%"
-      target="_blank"
-      class="github-corner"
-      aria-label="View source on GitHub"
-      ><svg
-        width="80"
-        height="80"
-        viewBox="0 0 250 250"
-        style="
-          fill: #151513;
-          color: #fff;
-          position: absolute;
-          top: 0;
-          border: 0;
-          right: 0;
-        "
-        aria-hidden="true"
-      >
-        <path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path>
-        <path
-          d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2"
-          fill="currentColor"
-          style="transform-origin: 130px 106px"
-          class="octo-arm"
-        ></path>
-        <path
-          d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z"
-          fill="currentColor"
-          class="octo-body"
-        ></path></svg
-    ></a>
-    <section class="wechat-tips">
-      <!-- 内容为背景图 -->
-    </section>
-    <script type="module" src="./main.js"></script>
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script
-      async
-      src="https://www.googletagmanager.com/gtag/js?id=%VITE_GCODE%"
-    ></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
-      }
-      gtag("js", new Date());
-      gtag("config", "%VITE_GCODE%");
-    </script>
+      <dl class="school-list">
+        <div><dt>南京大学</dt><dd>本科生、研究生</dd></div>
+        <div><dt>东南大学</dt><dd>本科生、研究生</dd></div>
+        <div><dt>北京航空航天大学</dt><dd>本科生</dd></div>
+        <div><dt>南京师范大学</dt><dd>本科生</dd></div>
+        <div><dt>西北农林科技大学</dt><dd>本科生</dd></div>
+        <div><dt>复旦大学</dt><dd>研究生</dd></div>
+        <div><dt>清华大学</dt><dd>研究生</dd></div>
+        <div><dt>上海交通大学</dt><dd>研究生</dd></div>
+        <div><dt>中国科学院大学</dt><dd>研究生</dd></div>
+        <div><dt>中国人民大学</dt><dd>研究生</dd></div>
+      </dl>
+      <p>以应用内的导入列表为准。未适配的学校也能手动添加课程。</p>
+    </dialog>
+
+    <dialog id="help" aria-labelledby="help-title">
+      <div class="dialog-head">
+        <h2 id="help-title">常见问题</h2>
+        <button data-close aria-label="关闭常见问题"><svg class="icon"><use href="#close" /></svg></button>
+      </div>
+      <h3>怎么导入课表？</h3>
+      <p>打开南哪课表，选择「导入课程表」，找到学校和对应的教务系统。登录后，按提示导入本学期课程。</p>
+      <h3>研究生也可以用吗？</h3>
+      <p>可以。在「导入课程表」中选择学校对应的研究生入口。如果暂未提供该入口，也可以手动添加课程。</p>
+      <h3>在微信或 QQ 里无法下载？</h3>
+      <p>点右上角的菜单，选择「在浏览器中打开」，再下载对应版本。也可以复制下载地址，用系统浏览器打开。</p>
+      <button class="copy-url btn btn--primary">复制下载地址</button>
+    </dialog>
+
+    <dialog id="qr-view" aria-labelledby="qr-title">
+      <div class="dialog-head">
+        <h2 id="qr-title">手机扫码下载</h2>
+        <button data-close aria-label="关闭二维码"><svg class="icon"><use href="#close"/></svg></button>
+      </div>
+      <div class="qr-art" role="img" aria-label="南哪课表下载页二维码"></div>
+      <button class="copy-url btn btn--primary">复制下载地址</button>
+    </dialog>
+
+    <dialog id="browser-tip" aria-labelledby="browser-title">
+      <div class="dialog-head">
+        <h2 id="browser-title">在浏览器中下载</h2>
+        <button data-close aria-label="关闭下载提示"><svg class="icon"><use href="#close"/></svg></button>
+      </div>
+      <p><span id="browser-name"></span>可能会拦截下载。点右上角的菜单，选择「在浏览器中打开」，或复制地址到系统浏览器。</p>
+      <button class="copy-url btn btn--primary">复制下载地址</button>
+      <a id="try-download">继续在这里下载</a>
+    </dialog>
+
+    <dialog id="manual-copy" aria-labelledby="manual-title">
+      <div class="dialog-head">
+        <h2 id="manual-title">手动复制下载地址</h2>
+        <button data-close aria-label="关闭复制地址"><svg class="icon"><use href="#close"/></svg></button>
+      </div>
+      <input aria-label="下载地址" type="url" value="%VITE_URL%" readonly />
+    </dialog>
+    <div class="toast" role="status"></div>
+    <script type="module" src="/main.js"></script>
+    <script type="module" src="/assets/motion/motion.js"></script>
+    <script type="module" src="/assets/moments/moments.js"></script>
   </body>
 </html>
